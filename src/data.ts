@@ -1,11 +1,22 @@
-// POC: static content. Swap CSS gradients for real images in /public later.
+// Phone wallpapers (921×2000) served from /public/wallpapers
 export const wallpapers = [
-  { code: '08080', title: 'Cœurs fluo', tag: 'Love', bg: 'radial-gradient(circle at 30% 30%, #ff2e93 0 20%, transparent 21%), radial-gradient(circle at 70% 60%, #ffe600 0 15%, transparent 16%), linear-gradient(135deg, #8b3dff, #ff2e93)' },
-  { code: '09767', title: 'Galaxie Y2K', tag: 'Espace', bg: 'radial-gradient(circle at 50% 40%, #fff 0 2%, transparent 3%), radial-gradient(circle at 20% 80%, #00d9ff 0 10%, transparent 30%), linear-gradient(180deg, #0b0033, #8b3dff)' },
-  { code: '09681', title: 'Rock attitude', tag: 'Rock', bg: 'repeating-linear-gradient(45deg, #111 0 20px, #ff2e93 20px 40px)' },
-  { code: '09739', title: 'Summer vibes', tag: 'Été', bg: 'radial-gradient(circle at 50% 30%, #ffe600 0 18%, transparent 19%), linear-gradient(180deg, #ff9a3d, #ff2e93 60%, #00d9ff 61%)' },
-  { code: '08155', title: 'Damier skate', tag: 'Skate', bg: 'repeating-conic-gradient(#111 0 25%, #c6ff00 0 50%) 0 0 / 40px 40px' },
-  { code: '09354', title: 'Bulles pop', tag: 'Girly', bg: 'radial-gradient(circle at 20% 20%, #fff8 0 8%, transparent 9%), radial-gradient(circle at 70% 40%, #fff8 0 12%, transparent 13%), radial-gradient(circle at 40% 75%, #fff8 0 10%, transparent 11%), linear-gradient(160deg, #00d9ff, #8b3dff)' },
+  { code: 'FL01', title: 'Chaton turquoise', src: '/wallpapers/6.webp' },
+  { code: 'FL02', title: 'Chat roux', src: '/wallpapers/7.webp' },
+  { code: 'FL03', title: 'Léopard rose doux', src: '/wallpapers/8.webp' },
+  { code: 'FL04', title: 'Léopard fuchsia', src: '/wallpapers/9.webp' },
+  { code: 'FL05', title: 'Flare noir', src: '/wallpapers/10.webp' },
+  { code: 'FL06', title: 'Flare vert', src: '/wallpapers/11.webp' },
+  { code: 'FL07', title: 'Flare orange', src: '/wallpapers/12.webp' },
+  { code: 'FL08', title: 'Flare rose', src: '/wallpapers/13.webp' },
+  { code: 'FL09', title: 'Flare violet', src: '/wallpapers/14.webp' },
+  { code: 'FL10', title: 'Logo léopard rose', src: '/wallpapers/15.webp' },
+  { code: 'FL11', title: 'Logo léopard fuchsia', src: '/wallpapers/16.webp' },
+  { code: 'FL12', title: 'Logo orange', src: '/wallpapers/17.webp' },
+  { code: 'FL13', title: 'Logo rose', src: '/wallpapers/18.webp' },
+  { code: 'FL14', title: 'Logo violet', src: '/wallpapers/19.webp' },
+  { code: 'FL15', title: 'Logo noir', src: '/wallpapers/20.webp' },
+  { code: 'FL16', title: 'Logo chrome ciel', src: '/wallpapers/21.webp' },
+  { code: 'FL17', title: 'Logo chrome sunset', src: '/wallpapers/22.webp' },
 ]
 
 // Melodies: "NOTE[:length]" in eighth notes, "-" = rest. Public-domain tunes only.

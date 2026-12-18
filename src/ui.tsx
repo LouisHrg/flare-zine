@@ -62,12 +62,9 @@ export function WallpaperGrid({ items = wallpapers, cols = 'grid-cols-2 sm:grid-
               HOT!
             </span>
           )}
-          <div
-            role="img"
-            aria-label={`Fond d’écran ${w.title}`}
-            className="aspect-[9/16] border-4 border-cream shadow-[5px_5px_0_#000]"
-            style={{ background: w.bg }}
-          />
+          <a href={w.src} download={`flare-${w.code}.webp`} className="block transition-transform hover:-rotate-2" aria-label={`Télécharger le fond d’écran ${w.title}`}>
+            <img src={w.src} alt="" loading="lazy" className="aspect-[921/2000] w-full border-4 border-cream object-cover shadow-[5px_5px_0_#000]" />
+          </a>
           <p className="mt-1 text-sm font-bold text-yellow">{w.code}</p>
           <p className="text-xs leading-tight">{w.title}</p>
         </li>

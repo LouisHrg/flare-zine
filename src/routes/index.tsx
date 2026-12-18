@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { interviews, lyrics, quiz, ringtoneCategories, tutorials } from '../data'
+import { interviews, lyrics, quiz, ringtoneCategories, tutorials, wallpapers } from '../data'
 import { RingtoneBoard } from '../ringtone-board'
 import { Panel, ServeBand, Sparkle, Thumb, WallpaperGrid, stars } from '../ui'
 
@@ -14,7 +14,7 @@ function Home() {
       <Cover />
       <div className="grid gap-x-4 md:grid-cols-3">
         <Panel title="Big fonds d’écran">
-          <WallpaperGrid cols="grid-cols-3" />
+          <WallpaperGrid items={wallpapers.slice(0, 6)} cols="grid-cols-3" />
           <span className="h-3" />
           <Link to="/fonds-ecran" className={`${more} mx-auto`}>
             Tous les fonds ▸
