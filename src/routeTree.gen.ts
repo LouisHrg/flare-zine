@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FondsEcranRouteImport } from './routes/fonds-ecran'
+import { Route as PresetsRouteImport } from './routes/presets'
 import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as SonneriesRouteImport } from './routes/sonneries'
 import { Route as InterviewsIndexRouteImport } from './routes/interviews.index'
@@ -28,6 +29,11 @@ const IndexRoute = IndexRouteImport.update({
 const FondsEcranRoute = FondsEcranRouteImport.update({
   id: '/fonds-ecran',
   path: '/fonds-ecran',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PresetsRoute = PresetsRouteImport.update({
+  id: '/presets',
+  path: '/presets',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QuizRoute = QuizRouteImport.update({
@@ -74,6 +80,7 @@ const TutosSlugRoute = TutosSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/fonds-ecran': typeof FondsEcranRoute
+  '/presets': typeof PresetsRoute
   '/quiz': typeof QuizRoute
   '/sonneries': typeof SonneriesRoute
   '/interviews/$slug': typeof InterviewsSlugRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/fonds-ecran': typeof FondsEcranRoute
+  '/presets': typeof PresetsRoute
   '/quiz': typeof QuizRoute
   '/sonneries': typeof SonneriesRoute
   '/interviews/$slug': typeof InterviewsSlugRoute
@@ -99,6 +107,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/fonds-ecran': typeof FondsEcranRoute
+  '/presets': typeof PresetsRoute
   '/quiz': typeof QuizRoute
   '/sonneries': typeof SonneriesRoute
   '/interviews/$slug': typeof InterviewsSlugRoute
@@ -113,6 +122,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/fonds-ecran'
+    | '/presets'
     | '/quiz'
     | '/sonneries'
     | '/interviews/$slug'
@@ -125,6 +135,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/fonds-ecran'
+    | '/presets'
     | '/quiz'
     | '/sonneries'
     | '/interviews/$slug'
@@ -137,6 +148,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/fonds-ecran'
+    | '/presets'
     | '/quiz'
     | '/sonneries'
     | '/interviews/$slug'
@@ -150,6 +162,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FondsEcranRoute: typeof FondsEcranRoute
+  PresetsRoute: typeof PresetsRoute
   QuizRoute: typeof QuizRoute
   SonneriesRoute: typeof SonneriesRoute
   InterviewsSlugRoute: typeof InterviewsSlugRoute
@@ -174,6 +187,13 @@ declare module '@tanstack/react-router' {
       path: '/fonds-ecran'
       fullPath: '/fonds-ecran'
       preLoaderRoute: typeof FondsEcranRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/presets': {
+      id: '/presets'
+      path: '/presets'
+      fullPath: '/presets'
+      preLoaderRoute: typeof PresetsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/quiz': {
@@ -238,6 +258,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FondsEcranRoute: FondsEcranRoute,
+  PresetsRoute: PresetsRoute,
   QuizRoute: QuizRoute,
   SonneriesRoute: SonneriesRoute,
   InterviewsSlugRoute: InterviewsSlugRoute,

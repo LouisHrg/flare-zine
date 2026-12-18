@@ -1,5 +1,6 @@
 import { HeadContent, Link, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
 import css from '../styles.css?url'
+import { Logo } from '../ui'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -14,7 +15,7 @@ export const Route = createRootRoute({
       { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Archivo+Black&family=Luckiest+Guy&family=Roboto+Condensed:wght@400;700&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bowlby+One&family=Metal+Mania&family=Space+Mono:wght@400;700&display=swap',
       },
     ],
   }),
@@ -37,62 +38,65 @@ function Shell({ children }: { children: React.ReactNode }) {
 }
 
 const NAV = [
-  { to: '/fonds-ecran', label: 'Fonds d’écran' },
-  { to: '/sonneries', label: 'Sonneries' },
-  { to: '/quiz', label: 'Quiz' },
-  { to: '/interviews', label: 'Interviews' },
-  { to: '/tutos', label: 'Tutos' },
-  { to: '/lyrics', label: 'Lyrics' },
+  { to: '/fonds-ecran', label: 'Fonds d’écran', page: '02' },
+  { to: '/sonneries', label: 'Sonneries', page: '03' },
+  { to: '/interviews', label: 'Interviews', page: '04' },
+  { to: '/lyrics', label: 'Lyrics', page: '05' },
+  { to: '/tutos', label: 'Tutos', page: '06' },
+  { to: '/quiz', label: 'Quiz', page: '07' },
+  { to: '/presets', label: 'Presets', page: '08' },
 ] as const
 
-const SPARKLES = ['-top-1 -left-6', 'top-2 -right-7 [animation-delay:.4s]', '-bottom-2 left-1/3 [animation-delay:.8s]', 'top-0 right-1/4 text-base [animation-delay:1.2s]']
-
-const TICKER = '💖 Nouveau !!! ★ Quel Pibble es-tu ? ★ Les sonneries les + délires ★ Fonds d’écran 2 ouf ✨ Kiss ★ '.repeat(2)
+const TICKER = 'Nouveau !!! ✦ Quel Pibble es-tu ? ✦ Les sonneries les + délires ✦ Fonds d’écran 2 ouf ✦ Special issue ✦ '.repeat(2)
 
 function Layout() {
   return (
-    <div className="min-h-dvh p-2 sm:p-6">
-      <div className="page-bg mx-auto max-w-6xl overflow-hidden rounded-2xl border-[6px] border-frame shadow-[0_10px_30px_#0006]">
-        <header className="m-3 rounded-[2.5rem] border-4 border-ink bg-cream px-4 py-4 text-center sm:m-4">
-          <p className="font-headline text-xl leading-tight sm:text-4xl">Un max de trucs pour ton téléphone portable !</p>
-          <div className="relative mx-auto w-fit">
-            <Link
-              to="/"
-              className="outline-text mt-1 inline-block animate-rainbow font-display text-4xl text-orange italic [text-shadow:0_5px_0_var(--color-yellow)] sm:text-6xl"
-            >
-              FlareZine
-            </Link>
-            {SPARKLES.map((c, i) => (
-              <span key={i} aria-hidden className={`absolute animate-twinkle text-xl text-[#ff4fb8] sm:text-2xl ${c}`}>
-                ✦
-              </span>
-            ))}
-          </div>
-          <nav className="mt-3 flex flex-wrap justify-center gap-2">
+    <div className="min-h-dvh md:grid md:grid-cols-[17rem_1fr]">
+      <aside className="flex flex-col gap-6 border-b-8 border-[#d9d9d9] bg-ink p-4 text-xs leading-snug md:sticky md:top-0 md:h-dvh md:overflow-y-auto md:border-r-8 md:border-b-0">
+        <p className="w-fit bg-yellow px-2 py-0.5 font-bold text-ink uppercase">Issue 001 — Janvier 2027</p>
+        <Link to="/" className="chrome font-chrome text-6xl leading-none">
+          FlareZine
+        </Link>
+        <nav aria-label="Sommaire">
+          <p className="font-bold uppercase">Sommaire</p>
+          <ul className="mt-2 grid grid-cols-2 gap-1 md:grid-cols-1">
             {NAV.map((n) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                className="gloss rounded-full border-2 border-ink bg-gradient-to-b from-[#ff4b3a] to-red-dark px-4 py-1 font-display text-sm text-white uppercase italic hover:brightness-110 [&.active]:from-yellow [&.active]:to-orange [&.active]:text-ink"
-              >
-                {n.label}
-              </Link>
+              <li key={n.to}>
+                <Link to={n.to} className="group flex items-baseline gap-2 font-headline text-base uppercase hover:text-yellow md:text-xl [&.active]:text-yellow">
+                  <span className="font-body text-base font-normal">{n.page}/</span>
+                  {n.label}
+                </Link>
+              </li>
             ))}
-          </nav>
-        </header>
-        <div className="overflow-hidden border-y-4 border-ink bg-[#ff4fb8] py-1 font-display text-white uppercase" aria-hidden>
+          </ul>
+        </nav>
+        <div className="hidden md:block">
+          <p className="font-bold uppercase">Flarezine editorial</p>
+          <p>Editor : FLARE</p>
+          <p>Art editor : FLARE</p>
+          <p>Interviews : FLARE</p>
+        </div>
+        <p className="mt-auto hidden text-[10px] text-cream/60 md:block">
+          © FLAREZINE. Fonds d’écran et sonneries compatibles avec tous les navigateurs modernes. Mélodies du domaine public. Coût : 0,00 € TTC/min,
+          sans abonnement. Pour de faux, mais avec amour.
+        </p>
+      </aside>
+      <div className="min-w-0 overflow-x-clip">
+        <div className="tape -mx-2 mt-4 -rotate-1 overflow-hidden py-1 font-display uppercase italic" aria-hidden>
           <div className="flex w-max animate-marquee">
             {[0, 1].map((k) => (
               <span key={k} className="px-4 whitespace-nowrap">{TICKER}</span>
             ))}
           </div>
         </div>
-        <main className="px-3 pt-2 pb-4 sm:px-4">
+        <main className="px-3 pt-2 pb-8 sm:px-6">
           <Outlet />
         </main>
-        <footer className="bg-black/30 px-4 py-2 text-[10px] leading-tight text-white/80">
-          Fonds d’écran et sonneries compatibles avec tous les navigateurs modernes. Mélodies du domaine public. Coût : 0,00 € TTC/min, sans
-          abonnement, sans minitel (désolé). FlareZine N°1 — pour de faux, mais avec amour.
+        {/* 4e de couverture */}
+        <footer className="grid min-h-80 place-items-center border-t-8 border-[#d9d9d9] bg-[radial-gradient(ellipse_at_center,#2a2a2a,#121212_70%)] p-10">
+          <Link to="/" aria-label="Retour à la couverture" className="text-[#9a9a9a] transition-colors hover:text-cream">
+            <Logo className="w-48 drop-shadow-[0_0_24px_#0008] sm:w-64" />
+          </Link>
         </footer>
       </div>
     </div>

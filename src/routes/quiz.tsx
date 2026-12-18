@@ -5,7 +5,7 @@ import { Panel } from '../ui'
 
 export const Route = createFileRoute('/quiz')({ component: Quiz })
 
-const btn = 'gloss rounded-full border-2 border-ink px-4 py-2 font-bold'
+const btn = 'border-2 border-ink px-4 py-2 font-bold'
 
 function Quiz() {
   const [answers, setAnswers] = useState<Pibble[]>([])
@@ -19,8 +19,8 @@ function Quiz() {
     : null
 
   return (
-    <Panel as="h1" title="Le test" tone="blue" className="mx-auto max-w-2xl">
-      <div className="rounded-2xl bg-cream p-4 sm:p-6" aria-live="polite">
+    <Panel as="h1" title="Le test" tone="black" className="mx-auto max-w-2xl">
+      <div className="rounded-2xl bg-cream text-ink p-4 sm:p-6" aria-live="polite">
         <p className="text-center font-headline text-2xl leading-tight sm:text-3xl">{quiz.title}</p>
 
         {winner ? (
@@ -51,7 +51,7 @@ function Quiz() {
                   <button
                     type="button"
                     onClick={() => setAnswers([...answers, pibble])}
-                    className={`${btn} w-full bg-gradient-to-b from-gold to-orange text-left hover:brightness-110 focus-visible:brightness-110`}
+                    className={`${btn} w-full bg-yellow text-left hover:bg-pink focus-visible:bg-pink`}
                   >
                     {label}
                   </button>

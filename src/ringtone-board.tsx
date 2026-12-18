@@ -53,11 +53,11 @@ export function RingtoneBoard() {
   }
 
   return (
-    <div className="grid gap-4 rounded-2xl bg-gradient-to-b from-red to-red-dark p-3 ring-4 ring-black/25 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-4 border-2 border-yellow bg-ink p-3 sm:grid-cols-2 lg:grid-cols-4">
       {ringtoneCategories.map((cat) => (
         <section key={cat.title}>
-          <h3 className="rounded-t-xl bg-gradient-to-b from-gold to-orange px-2 py-0.5 font-display text-sm uppercase italic">{cat.title}</h3>
-          <ul className="border-t-2 border-gold/60 pt-1">
+          <h3 className="tape bg-yellow px-2 py-0.5 font-display text-sm uppercase italic">{cat.title}</h3>
+          <ul className="pt-1">
             {cat.items.map((r) => {
               const on = playing === r.code
               return (
@@ -67,10 +67,10 @@ export function RingtoneBoard() {
                     onClick={() => toggle(r)}
                     aria-pressed={on}
                     aria-label={`${on ? 'Arrêter' : 'Écouter'} ${r.title}, code ${r.code}`}
-                    className={`flex w-full items-baseline gap-2 px-1 text-left leading-snug hover:bg-black/25 focus-visible:bg-black/25 ${on ? 'bg-black/40' : ''}`}
+                    className={`flex w-full items-baseline gap-2 px-1 text-left leading-snug hover:bg-purple focus-visible:bg-purple ${on ? 'bg-purple' : ''}`}
                   >
                     <span className="font-display text-xs text-yellow">{r.code}</span>
-                    <span className="flex-1 text-sm font-bold text-white">{r.title}</span>
+                    <span className="flex-1 text-sm font-bold">{r.title}</span>
                     <span aria-hidden className="text-xs text-yellow">{on ? '■' : '▶'}</span>
                   </button>
                 </li>

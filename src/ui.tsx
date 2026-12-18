@@ -1,27 +1,26 @@
 import type { ReactNode } from 'react'
 import { wallpapers } from './data'
 
-// Red rounded tab title, as on 2000s ringtone ad pages
+// Yellow tilted tape title, as "THIS WEEK" on the cover
 export function Pill({ children, as: Tag = 'h2', className = '' }: { children: ReactNode; as?: 'h1' | 'h2'; className?: string }) {
   return (
-    <Tag
-      className={`gloss outline-text mx-auto w-fit rounded-full border-4 border-white bg-gradient-to-b from-[#ff4b3a] to-red-dark px-5 py-1 text-center font-display text-xl text-white uppercase italic shadow-[0_3px_0_#0006] sm:text-2xl ${className}`}
-    >
+    <Tag className={`tape w-fit -rotate-2 px-5 py-1 font-display text-2xl leading-tight uppercase italic sm:text-4xl ${className}`}>
       {children}
     </Tag>
   )
 }
 
 const TONES = {
-  orange: 'bg-gradient-to-b from-gold to-orange',
-  blue: 'stripes-blue',
-  red: 'bg-gradient-to-b from-red to-red-dark',
+  purple: 'bg-purple',
+  black: 'bg-ink',
+  pink: 'leopard',
 }
 
-export function Panel({ title, tone = 'orange', as, children, className = '' }: { title: ReactNode; tone?: keyof typeof TONES; as?: 'h1' | 'h2'; children: ReactNode; className?: string }) {
+// Yellow-ruled box with the tape title overlapping its top edge ("EVERY WEEK")
+export function Panel({ title, tone = 'purple', as, children, className = '' }: { title: ReactNode; tone?: keyof typeof TONES; as?: 'h1' | 'h2'; children: ReactNode; className?: string }) {
   return (
-    <section className={`mt-7 flex flex-col rounded-3xl px-3 pb-4 ring-4 ring-black/25 sm:px-4 ${TONES[tone]} ${className}`}>
-      <Pill as={as} className="relative -top-5 -mb-2">
+    <section className={`mt-10 flex flex-col border-2 border-yellow px-3 pb-4 sm:px-4 ${TONES[tone]} ${className}`}>
+      <Pill as={as} className="relative -top-6 -mb-3 -ml-2 text-xl! sm:text-2xl! xl:text-3xl!">
         {title}
       </Pill>
       {children}
@@ -29,25 +28,25 @@ export function Panel({ title, tone = 'orange', as, children, className = '' }: 
   )
 }
 
-// Black band with the "how to" ovals
+// Black band with the "how to" boxes
 export function ServeBand() {
   return (
-    <div className="mt-6 grid items-center gap-3 rounded-2xl bg-ink p-3 md:grid-cols-[1fr_1.4fr_1fr]">
-      <ol className="list-inside list-decimal rounded-[50%] bg-gradient-to-b from-gold to-orange px-8 py-3 text-sm leading-tight font-bold">
+    <div className="mt-8 grid items-center gap-3 border-y-2 border-yellow bg-ink p-3 md:grid-cols-[1fr_1.4fr_1fr]">
+      <ol className="-rotate-1 list-inside list-decimal bg-yellow px-6 py-3 text-sm leading-tight font-bold text-ink">
         <li>Choisis ton fond ou ta sonnerie</li>
         <li>Note le code</li>
         <li>Clique dessus, c’est tout !</li>
       </ol>
-      <p className="rounded-[50%] border-4 border-white bg-ink px-6 py-3 text-center text-white">
-        <span className="block font-display text-sm uppercase">Logos & sonneries</span>
-        <span className="block font-display text-3xl text-yellow italic sm:text-4xl">Tape le code</span>
-        <span className="block font-display text-sm uppercase">Servez-vous !</span>
+      <p className="border-2 border-cream px-6 py-3 text-center">
+        <span className="block text-sm uppercase">Logos & sonneries</span>
+        <span className="block font-display text-3xl text-yellow uppercase italic sm:text-4xl">Tape le code</span>
+        <span className="block text-sm uppercase">Servez-vous !</span>
       </p>
-      <p className="rounded-[50%] bg-blue px-6 py-3 text-center font-bold leading-tight text-white">
+      <p className="rotate-1 bg-blue px-6 py-3 text-center font-bold leading-tight text-ink">
         Disponible aussi
         <br />
         par minitel :
-        <span className="block font-display text-yellow">3617 FLAREZINE</span>
+        <span className="block font-display">3617 FLAREZINE</span>
       </p>
     </div>
   )
@@ -59,32 +58,28 @@ export function WallpaperGrid({ items = wallpapers, cols = 'grid-cols-2 sm:grid-
       {items.map((w, i) => (
         <li key={w.code} className="relative text-center">
           {i < 2 && (
-            <span className="sticker absolute -top-3 -right-3 z-10 grid size-12 animate-wiggle place-items-center bg-yellow font-display text-[10px] text-red">
+            <span className="sticker absolute -top-3 -right-3 z-10 grid size-12 animate-wiggle place-items-center bg-yellow font-display text-[10px] text-ink">
               HOT!
             </span>
           )}
           <div
             role="img"
             aria-label={`Fond d’écran ${w.title}`}
-            className="aspect-[9/16] rounded-lg border-4 border-white shadow-[0_0_0_2px_var(--color-ink),4px_4px_0_2px_#0005]"
+            className="aspect-[9/16] border-4 border-cream shadow-[5px_5px_0_#000]"
             style={{ background: w.bg }}
           />
-          <p className="mt-1 font-display text-sm">♥ {w.code} ♥</p>
-          <p className="text-xs leading-tight font-bold">{w.title}</p>
+          <p className="mt-1 text-sm font-bold text-yellow">{w.code}</p>
+          <p className="text-xs leading-tight">{w.title}</p>
         </li>
       ))}
     </ul>
   )
 }
 
-// Placeholder "photo": emoji on a gradient, framed like the wallpapers
+// Placeholder "photo": emoji on a gradient, framed like a print
 export function Thumb({ emoji, bg, className = '' }: { emoji: string; bg: string; className?: string }) {
   return (
-    <div
-      aria-hidden
-      className={`grid place-items-center rounded-2xl border-4 border-white shadow-[0_0_0_2px_var(--color-ink),4px_4px_0_2px_#0005] ${className}`}
-      style={{ background: bg }}
-    >
+    <div aria-hidden className={`grid place-items-center border-4 border-cream shadow-[5px_5px_0_#000] ${className}`} style={{ background: bg }}>
       <span className="drop-shadow-[2px_2px_0_#0006]">{emoji}</span>
     </div>
   )
@@ -92,4 +87,23 @@ export function Thumb({ emoji, bg, className = '' }: { emoji: string; bg: string
 
 export const stars = (level: number) => '★'.repeat(level) + '☆'.repeat(3 - level)
 
-export const backLink = 'gloss mb-4 inline-block rounded-full bg-ink px-3 py-1 font-display text-xs text-yellow uppercase italic'
+export const backLink = 'tape mb-4 inline-block px-3 py-1 font-display text-xs uppercase italic'
+
+// Four-point sparkle from the covers
+export function Sparkle({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 100 100" aria-hidden className={className} fill="currentColor">
+      <path d="M50 0C53 36 64 47 100 50C64 53 53 64 50 100C47 64 36 53 0 50C36 47 47 36 50 0Z" />
+    </svg>
+  )
+}
+
+// Back-cover mark: sparkle + slanted F
+export function Logo({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 120 100" aria-hidden className={className} fill="currentColor">
+      <path d="M32 6C34 26 40 32 60 34C40 36 34 42 32 62C30 42 24 36 4 34C24 32 30 26 32 6Z" />
+      <path d="M62 38H112L109 50H76L74 58H102L99 70H71L66 92H48Z" />
+    </svg>
+  )
+}
