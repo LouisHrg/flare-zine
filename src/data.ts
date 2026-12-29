@@ -61,234 +61,184 @@ export const ringtoneCategories = [
 
 export type Ringtone = (typeof ringtoneCategories)[number]['items'][number]
 
-// Characters from the Pibble Verse Wiki: https://pibble-verse.fandom.com/
-export type Pibble = 'handheld' | 'fire' | 'noctibble' | 'geeble' | 'hampib' | 'beeble'
-
-const img = (path: string) => `https://static.wikia.nocookie.net/pibble-verse/images/${path}/revision/latest/scale-to-width-down/400`
+// "Quel Pibble es-tu ?" flowchart from the zine page: yes/no point to the next box (index) or a result
+export type Pibble = 'hampib' | 'chillpib' | 'turtlepib' | 'fibble'
 
 export const quiz = {
   title: 'Quel Pibble es-tu ?',
-  source: 'https://pibble-verse.fandom.com/',
+  intro: 'Suis ce circuit et découvre quel Pibble es-tu !!',
+  // 3x3 grid, read left to right, top to bottom
   questions: [
-    {
-      q: 'Ton moment préféré de la journée ?',
-      a: [
-        ['Dans les bras de quelqu’un, évidemment', 'handheld'],
-        ['Quand ça chauffe en cuisine… littéralement', 'fire'],
-        ['La nuit, quand tout le monde dort', 'noctibble'],
-        ['Quand je survole la ville', 'geeble'],
-        ['L’heure du repas (toutes les heures)', 'hampib'],
-        ['Le matin, dans un champ de fleurs', 'beeble'],
-      ],
-    },
-    {
-      q: 'Ta bouffe préférée ?',
-      a: [
-        ['Des Pibble Treats, servies direct dans ma bouche', 'handheld'],
-        ['Un Pibcake… bien cramé', 'fire'],
-        ['Des pibberies grignotées en douce', 'noctibble'],
-        ['Les friandises que je quémande aux fenêtres', 'geeble'],
-        ['Un Piblurger. Rien d’autre. Jamais.', 'hampib'],
-        ['Du miel fait maison', 'beeble'],
-      ],
-    },
-    {
-      q: 'Ton accessoire indispensable ?',
-      a: [
-        ['Une éponge pour qu’on me lave le ventre', 'handheld'],
-        ['Un extincteur (pour les autres)', 'fire'],
-        ['Mon chapeau grenouille', 'noctibble'],
-        ['Mes antennes', 'geeble'],
-        ['Une pancarte « VENEZ, PIBLURGERS MIAM »', 'hampib'],
-        ['Un dard réutilisable', 'beeble'],
-      ],
-    },
-    {
-      q: 'Ton pire cauchemar ?',
-      a: [
-        ['Devoir marcher tout seul', 'handheld'],
-        ['Tomber nez à nez avec un Chis', 'fire'],
-        ['Prendre la pluie', 'noctibble'],
-        ['Qu’on me refuse une friandise', 'geeble'],
-        ['Qu’on me dérange en plein service', 'hampib'],
-        ['Un monde sans fleurs', 'beeble'],
-      ],
-    },
-    {
-      q: 'Ta phrase culte ?',
-      a: [
-        ['« Wash my belly ! »', 'handheld'],
-        ['« Ça va chauffer ! »', 'fire'],
-        ['« Psst… c’est pas moi, c’est un Geeble. »', 'noctibble'],
-        ['« Bip bip ! Une friandise ? »', 'geeble'],
-        ['« Table pour combien ? »', 'hampib'],
-        ['« Bzzz, pas touche à ma ruche ! »', 'beeble'],
-      ],
-    },
-  ] as { q: string; a: [string, Pibble][] }[],
+    { q: 'Pour me détendre, j’adore me promener !', yes: 3, no: 1 },
+    { q: 'Je préfère passer mon nouvel an sur GTA plutôt que de sortir', yes: 4, no: 2 },
+    { q: 'Je vis pour les caméras, l’ego maxxing c’est ma passion', yes: 5, no: 4 },
+    { q: 'J’ai une réelle passion pour l’Ovalie', yes: 6, no: 4 },
+    { q: 'J’écoute Dragonkeep-Wings Of Death pour voyager intérieurement', yes: 7, no: 5 },
+    { q: 'Accessoiriser ma vie est une consécration', yes: 7, no: 8 },
+    { q: 'Engloutir en une fois 12 oeufs/feta ne me fait pas peur !', yes: 'hampib', no: 7 },
+    { q: 'Je deteste la plage, le sable et le soleil', yes: 'chillpib', no: 'turtlepib' },
+    { q: 'Les gens ont souvent peur de me parler', yes: 'chillpib', no: 'turtlepib' },
+  ] as { q: string; yes: number | Pibble; no: number | Pibble }[],
   results: {
-    handheld: { img: img('e/ee/Handheldpibble.png'), title: 'Handheld Pibble 🤲', text: 'Aussi appelé OG Pibble. Tu adores qu’on te porte, tu détestes être sale et tu réclames qu’on te lave le ventre. Les humains te protègent comme un trésor… mais pense à marcher un peu !' },
-    fire: { img: img('9/9e/Ignore_watermark_pibble.png'), title: 'Fire Pibble 🔥', text: 'Un Gmail coincé dans le four avec un Pibcake : voilà tes origines. Résistant au feu, tu es l’atout n°1 de l’armée de Pibbleland et l’ennemi juré des Chis.' },
-    noctibble: { img: img('2/2a/Black%21.jpg'), title: 'Noctibble 🌙', text: 'Tu dors le jour et tu vis la nuit. Toujours coiffé de ton chapeau grenouille, tu te fais passer pour un Geeble… et tu te figes dès qu’on te mouille.' },
-    geeble: { img: img('8/85/Geeblenew.png'), title: 'Geeble 👽', text: 'Petit alien vert venu de Geeblorg, tu voles de fenêtre en fenêtre pour réclamer des Pibble Treats avec ta voix toute aiguë. Refusé ? Pas grave, tu repars en volant.' },
-    hampib: { img: img('3/3b/Hamburger.jpg'), title: 'Hampib 🍔', text: 'Ton corps est un burger (non comestible). Tu ne manges que des Piblurgers, tu cuisines comme un chef et tu bosses 10 h par jour. Gare à qui t’interrompt en plein service !' },
-    beeble: { img: img('7/71/Beeble.webp'), title: 'Beeble 🐝', text: 'Tu butines, tu fais du miel et tu pollinises 30 % des fleurs. Espèce protégée par la loi… et ton dard ne casse jamais. Pas touche à ta ruche !' },
-  } satisfies Record<Pibble, { img: string; title: string; text: string }>,
+    hampib: {
+      name: 'Hampib',
+      img: '/zine/hampib.webp',
+      text: 'ICI ON RESPECTE LES VRAIES BONNES CHOSES DE LA VIE ! Tu es un bon vivant, tu adores sociabiliser. Tu es loyal et emplie d’une sacrée énergie. Tu ne diras jamais non à un bonne bouffe. Mais attention, il faut aussi savoir s’arrêter !',
+    },
+    chillpib: {
+      name: 'Chillpib',
+      img: '/zine/chillpib.webp',
+      text: 'Mieux vaut être seul que mal accompagné. Tu as ton petit monde et on s’y sent bien. Chaque nouvelles trouvailles l’enrichi et finira par participer au réconfort de ce paradis que tu te construit. Attention tout de même à ne pas t’y perdre !',
+    },
+    turtlepib: {
+      name: 'Turtlepib',
+      img: '/zine/turtlepib.webp',
+      text: 'Quelle classe !! Quand tu passes quelque part le monde s’arrête. Tu à un vrai sens de la prestance et tu sais transmettre tes valeurs rien qu’avec ton style. Petit conseil, n’oublie pas de montrer la belle personne que tu es aussi !',
+    },
+    // Unreachable on purpose: no arrow leads to Fibble
+    fibble: {
+      name: 'Fibble',
+      img: '/zine/fibble.webp',
+      text: 'Tu as vraiment cru que tu pouvais être comme Fibble ?! On aimerait beaucoup... Mais Fibble est unique, rien ni personne ne pourra s’approcher de son aura légendaire. Continuons d’essayer, un jour peut-être nous y arriverons ?',
+    },
+  } satisfies Record<Pibble, { name: string; img: string; text: string }>,
 }
 
-// Placeholder editorial content: everything below is made up.
-export const interviews = [
+// Interviews transcribed from the zine spreads. Answers: paragraphs separated by a blank line.
+type Photo = { src: string; alt: string; caption?: string }
+export type Interview = {
+  slug: string
+  name: string
+  quote: string
+  intro: string
+  cover: Photo
+  photos: Photo[]
+  qa: [string, string][]
+  sms?: [string, string]
+}
+
+export const interviews: Interview[] = [
   {
-    slug: 'lola-star',
-    name: 'Lola Star',
-    job: 'Chanteuse pop',
-    emoji: '🎤',
-    bg: 'linear-gradient(135deg, #ff4fb8, #8b3dff)',
-    quote: 'Sur scène, je porte toujours mes chaussettes porte-bonheur !',
-    intro: 'Son tube « Bisous SMS » cartonne dans toutes les cours de récré. Lola Star nous a reçus dans sa loge, entre deux séances de dédicaces et un smoothie à la fraise.',
-    id: { Âge: '17 ans', Signe: 'Balance ♎', 'Couleur préférée': 'Rose fluo', 'Plat préféré': 'Crêpes au Nutella', 'Son portable': 'Un clapet rose à strass' },
-    qa: [
-      ['Comment as-tu commencé la chanson ?', 'Dans ma salle de bains, avec une brosse à cheveux comme micro ! Ma mère tapait à la porte, moi je me croyais au Zénith.'],
-      ['Ton pire souvenir de concert ?', 'J’ai glissé sur une paillette géante pendant le refrain. Le public a cru que c’était une choré, alors je l’ai refaite à chaque concert depuis.'],
-      ['Tu as un amoureux ?', 'Hihi, joker ! Disons que mon cœur est… en mode vibreur.'],
-      ['Ta sonnerie de portable ?', 'Le code 33001, évidemment. Je suis une fille de goût.'],
-      ['Un message pour tes fans ?', 'Restez vous-mêmes, mettez des paillettes partout et n’oubliez jamais de recharger votre portable !'],
+    slug: 'cuntroach',
+    name: 'Cuntroach',
+    quote: 'Pisse toi dessus...',
+    intro:
+      'La vitesse, la dépouille, les viscères, la gourmandise ça te parle ? Alors t’es prêt pour CUNTROACH. Nos insectoïdes pref’ de Rouen s’inviterais à la crémaillère nulle à chier de tes voisins si ils pouvaient. Alors avant que ça n’arrive, Flare te propose de passer un petit moment avec eux...',
+    cover: { src: '/zine/cuntroach-group.webp', alt: 'Cuntroach au complet, Anna au premier plan' },
+    photos: [
+      { src: '/zine/cuntroach-anna.webp', alt: 'Anna au chant, en live' },
+      { src: '/zine/cuntroach-duo.webp', alt: 'Cuntroach en live, chant et guitare' },
+      { src: '/zine/cuntroach-drums.webp', alt: 'Nolwen à la batterie' },
+      { src: '/zine/cuntroach-tapis.webp', alt: 'Anna allongée sur un tapis, micro en main' },
+      { src: '/zine/cuntroach-fosse.webp', alt: 'Anna au sol au milieu du public, en noir et blanc' },
     ],
+    qa: [
+      ['Comment vous vous êtes rencontrés ?', 'A Rouen le milieu de la "scène locale" est assez petit, donc on se connait tous plus ou moins à force d’aller aux mêmes concerts. En 2023, Julien (guitare) a publié une story sur instagram pour créer un groupe influence hardcore, Nolwen (batterie) y a répondu, puis Iseult (basse) à rejoint le projet. Anna (chant) a intégré le projet un peu plus tard et c’est ainsi que le groupe de grind de poser ultime Cuntroach est né....'],
+      ['Comment définissez-vous votre musique ? Sans citer de genre ou de sous genre.', 'La vitesse. La dépouille. Le viscère. La gourmandise.'],
+      ['C’est quoi vos inspirations pour composer ?', 'On a Nolwen qui compose avec des inspis plus hardcore comme Gulch, Code Orange Kids (prime), le premier EP de Knocked Loose, puis on a Julien qui ramène les touches + grind, gorenoise, mincecore style Pulmonary Fibrosis, Weekend Nachos, les projets de grind avec des "fausses batteries" genre Gangrene Discharge (Bobby Maggard), Anal Cunt.. Pour les paroles (oui il y en a), Anna a plutôt des inspis venant de films d’horreur, mais aussi l’envie de subvertir les tropes des thématiques des chansons goregrind / slamdeath / deathcore qui évoquent parfois le corps féminin d’un point de vue très masculin (misogyne). Les insectes.'],
+      ['Ça veut dire quoi Cuntroach ?', 'Cuntroach en gros c’est Yassified Cockroach, en français ça donnerait un truc genre chatteblatte.'],
+      ['C’est quoi votre truc préféré dans ce groupe ?', 'Julien le catering gratuit. Iseult l’éxutoire. Nolwen jouer dans des endroits où on a rien à foutre là (genre les vernissages, les soirées branchées avec que des dj set) une fois on a même joué au conservatoire de Petit Couronne pour son exam de batterie, être un groupe passe partout. Anna l’ego boost maxxing et la fame (la nourriture gratuite) (grindcore gourmand).'],
+      ['C’est quoi vos salles de concert préférées ?', 'Nos salles favs... le salon de chez Dédé à Rouen, La Pointe Lafayette et l’Anti-club du Cirque Electrique à Paris. On a pu jouer au Klub Gromka à Ljubljana, la vibe de Metelkova c’était vraiment crust. En général on est pas hyper compliqués en terme de salle, ce qui nous fait le plus plaisir c’est l’ambiance des events.'],
+      ['On vous voit souvent dans des line-up hardcore, comment ça se fait ?', 'On aime beaucoup jouer sur des plateaux variés en terme de genre, l’avantage du grind c’est que c’est un genre hybride qui permet de fit un peu partout. Le hardcore c’est un genre avec une commu super active socialement, avec beaucoup d’events, on est toujours super bien reçus humainement et on est copains avec plein de groupes <3 (bisous)'],
+      ['Vous sortez un EP quand ?', 'On va pas sortir un EP, on travaille directement sur un album, on sait pas quand il va sortir parce qu’on se met aucune pression sur les deadlines. On est surtout intéressés par la performance, en vrai.'],
+      ['Avec quels groupes vous revez de jouer ?', 'On y pense pas trop, y’a une certaine appréhension de passer avec des groupes qu’on aime car on voudrait pas passer pour des gros nuls auprès d’eux. Sinon un truc marrant ce serait de jouer avec un groupe qui s’appelle Cuntroaches. C’est un groupe de Berlin et ils nous DETESTENT. Ce serait trop drôle mais ils risquent de nous péter la gueule. On adore aussi partager le plateau avec Mandibula, un groupe de deathgrind de Rouen. Anna aimerait bien ouvrir pour le groupe Lilith’s Demise (deathcore) car la chanteuse s’appelle Ana.'],
+      ['C’est quoi votre track préférée à jouer en concert ?', 'Nolwen adore la dernière chanson du set (Can’t Help Myself), Anna préfère la première (Bones n All) parce que c’est le warm up idéal. Julien ne connait pas les titres. Iseult = Vomir.'],
+      ['C’est quoi le meilleur conseil que vous ayez reçu en tant que groupe ?', 'On a jamais reçu de conseils..... (cause perdue)'],
+    ],
+    sms: ['Quel message vous voudriez passer à vos fanzouz ?', 'Messages d’amour aux cradingues fans de Cuntroach : JE VOUS HAIS!!! LFI 2027!!! Pisse toi dessus. everyone get fatter now!!!! miaou'],
   },
   {
-    slug: 'kev-board',
-    name: 'Kev’Board',
-    job: 'Skateur pro',
-    emoji: '🛹',
-    bg: 'repeating-conic-gradient(#111 0 25%, #c6ff00 0 50%) 0 0 / 40px 40px',
-    quote: 'Je me suis cassé le poignet trois fois, mais jamais le moral !',
-    intro: 'À 16 ans, il plaque des figures que personne n’ose même nommer. On a suivi Kev’Board au skatepark, casquette à l’envers et genouillères flashy.',
-    id: { Âge: '16 ans', Signe: 'Bélier ♈', 'Figure préférée': 'Le kickflip arc-en-ciel', 'Groupe préféré': 'Les Kids du Hall', 'Son portable': 'Un modèle incassable (enfin, presque)' },
-    qa: [
-      ['C’est quoi ton secret ?', 'Tomber. Beaucoup. Et se relever en faisant genre que c’était prévu.'],
-      ['Ta figure la plus dingue ?', 'Le « double pibble flip ». Je l’ai inventé un mardi, je ne l’ai jamais réussi depuis.'],
-      ['Tes parents en pensent quoi ?', 'Ma mère a acheté une boîte de pansements format familial. Elle me soutient à sa manière.'],
-      ['Un conseil pour débuter ?', 'Un casque, des genouillères, et une bonne playlist. Dans cet ordre.'],
+    slug: 'harshivv',
+    name: 'Harshivv',
+    quote: 'J’ai également une série de fanzine...',
+    intro:
+      'Ses photos démontrent une maitrise parfaite du mouvement mais surtout un art inégalé de l’esquive, aujourd’hui on rencontre HARSHIVV ! Une de ses façons a elle de faire du bruit c’est en cliquant sur Filter > Add noise, nous pour te la présenter on va faire clic droit Add text...',
+    cover: { src: '/zine/harshivv-hero.webp', alt: 'Portrait en plein pogo, photo de Harshivv' },
+    photos: [
+      { src: '/zine/harshivv-lunettes.webp', alt: 'Fille en lunettes de soleil dans la fosse, photo de Harshivv' },
+      { src: '/zine/harshivv-transe.webp', alt: 'Public en transe, photo de Harshivv' },
+      { src: '/zine/harshivv-fanzine.webp', alt: 'Le fanzine L’International : Forgotten Waves Collection', caption: 'L’INTERNATIONAL Fanzine : Forgotten Waves Collection' },
+      { src: '/zine/harshivv-maran.webp', alt: 'Maran en concert à La Kunda', caption: 'MARAN in Paris, La Kunda 18 Oct 2025' },
+      { src: '/zine/harshivv-bleeding.webp', alt: 'Bleeding Edge en concert à Cartilage', caption: 'BLEEDING EDGE in Paris, CARTILAGE 22 Jun 2026' },
+      { src: '/zine/harshivv-sonder.webp', alt: 'Sonder Rage en concert à L’International', caption: 'SONDER RAGE in Paris, L’international 18 Apr 2024' },
     ],
-  },
-  {
-    slug: 'handheld-pibble',
-    name: 'Un Handheld Pibble',
-    job: 'Mascotte officielle de Pibbleland',
-    emoji: '🐶',
-    bg: 'radial-gradient(circle at 50% 40%, #fff 0 25%, #ffc4dd 26%)',
-    quote: 'Wash my belly. C’est tout ce que j’ai à dire.',
-    intro: 'Exclu mondiale : pour la première fois, un Handheld Pibble accepte de répondre à nos questions. Enfin… « accepte » est un grand mot.',
-    id: { Âge: 'Bébé (pour toujours)', Signe: 'Câlin ♥', 'Activité préférée': 'Être porté', 'Plat préféré': 'Les Pibble Treats', 'Son portable': 'Il n’a pas de mains libres' },
     qa: [
-      ['Bonjour ! Comment ça va ?', 'I’m pibble.'],
-      ['Que fais-tu de tes journées ?', '*se fait porter*'],
-      ['Tu as un message pour nos lecteurs ?', 'Wash my belly.'],
-      ['Merci pour cette interview !', '*s’endort dans nos bras*'],
+      ['Depuis quand fais-tu de la photo, par quel biais / quelles inspirations tu y es entrée ?', 'De base je prenais des portraits de mes amis et des autoportraits avec un petit numérique de poche, c’est au lycée qu’un ami d’ami m’a prêté son réflexe et j’ai pu expérimenter avec un shooting d’eux et une série de photos sur la lumière. Pour la photo de concerts, ça fait depuis à peu près 6-7 ans que j’ai commencé en photographiant d’abords les groupes de mes amis musiciens.'],
+      ['Ça a toujours été des photos de concerts ?', 'Pour le coup non de base je faisais vraiment juste des portraits. Soit j’expérimentais soit ça servait à montrer ou mettre en avant mes projets d’école ou des objets que je pouvais vendre. Ensuite les concerts ont pris une place tellement importante que je ne faisais plus que ça, j’allais faire quelques shoots de manière ponctuelle mais très récemment j’ai pu réaliser de nombreux portraits suite aux demandes de plusieurs groupes et artistes qui en avait besoins.'],
+      ['Comment es-tu arrivée dans la scène hxc ?', 'Ça s’est fait assez naturellement, d’abord car j’en écoute et c’est d’autant plus appréciable en live. C’est une scène hyper accessible car elle met au centre le collectif, on peut donc facilement y devenir un acteur et aider à maintenir les événement et espaces culturels dont le publique à besoin.'],
+      ['Tu as également réalisé des fanzines par le passé, tu veux bien nous en parler ?', 'Je pense que le plus parlant pour beaucoup de monde c’est le fanzine en mémoire de l’International, une salle de concert qui a dû fermer faute de budget pour réaliser des travaux obligatoires. À un moment donné les 3/4 des sorties et concerts que je faisais c’était là-bas, et j’y ai rencontré pas mal de photographes durant des concerts. Comme je savais qu’on était nombreux à avoir des photos du lieu en stock, j’ai proposé qu’on partage tout nos meilleurs souvenirs dans une édition en commun. Pour que tout le monde puisse le consulter on a sorti une version PDF dans un premier temps tout en proposant une version papier. Ça a beaucoup plus aux habitués et on a eu pas mal de demandes pour une version papier car ils préféraient avoir un souvenir palpable du lieu, avoir vraiment un objet qu’ils pouvaient feuilleter.\n\nJ’ai également une série de fanzines sur les communauté lost tracks / tracks ID d’internet ou je partage des trouvailles musicales dans chaque édition (toutes chacunes sur la thématique d’un genre musical spécifique). D’ailleurs je n’ai pas encore tout imprimé il faut que je m’y remette :’)'],
+      ['As-tu déjà songé à d’autres formats, comme la vidéo par exemple ?', 'On me propose déjà parfois de faire de la capta live mais pour l’instant j’ai juste filmé et envoyé les vidéos aux groupes, sans montage ni rien, mais j’ai de la matière si un jour je veux éditer ces vidéos. Juste l’editing c’est tellement chronophage, les rares fois ou je me suis mise sur de la vidéo j’me suis retrouvée dans des tunnels à ne pas voir le temps passer. Après recement j’ai pensé à des formats qui pourraient facilement se partager sur youtube. Je pense à youtube pour l’instant parce que flemme de monter pendant des heures pour des contenus éphémère sous reels ou tiktok.'],
+      ['Tu as déjà pensé à faire de la musique ?', 'Alors oui mais j’me vois plus juste composer pour tester des trucs que j’ai en tête prochainement. Finalement juste la continuité de moi sur photoshop mais sur un logiciel de montage son. Donc à voir si je me mets une déterre.'],
+      ['Y a-t-il une volonté (politique, de représentation, ou autres) dans tes photos ?', 'Même s’ il n’y a pas toujours de messages politiques explicitement visibles dans tout ce que je partage, je me retrouve toujours à de manière plus ou moins consciente mettre en avant les minorités. Je trouverais ça dommage d’être dans des espaces qui s’autoproclament anti-système tout en reproduisant l’exclusion des mêmes groupes minoritaires qui sont déjà exclus du système.'],
+      ['Il y a une dimension très odgy / américaine dans ton travail, notamment via les couleurs et techniques utilisées : tu passes beaucoup de temps à digger et expérimenter ou tu as une ligne directrice assez claire et marquée depuis le départ ?', 'En fait, ce qui caractérise mon style photographique je l’ai développé un peu par hasard. De base de flou de mouvement était venu du fait que je photographie principalement depuis le pogo, donc je me fait bousculer et il faut que je sois rapide pour éviter de gêner ou d’être gênée. Ensuite selon le mood je peux m’amuser à distordre ce type de rendu et jouer avec les limites de cette technique. Quand je me suis rendue compte que je me "démarquais" avec ça c’est là que j’ai cherché à voir si des photographes avaient déjà développé ce style et j’en ai trouvé plein outre atlantique. Cette technique, c’est un peu devenu une habitude ou une zone de confort maintenant. Et étonnamment c’est plus sur les séries de photo que je crois avoir foiré que je vais le plus expérimenter (en cherchant à compenser) et découvrir puis appliquer de nouvelles manières de faire.\n\nJe ne fais pas trop de recherches d’inspiration. Mais j’ai dû m’y mettre pour répondre à des demandes de shooting photo ou je devais rendre ce que l’artiste avait en tête, donc la c’était nécessaire de me baser sur des visuels pour donner ce qui est attendu.'],
+      ['As-tu des artistes (photographes, musicaux ou autres) à nous recommander dans la scène hxc en général ? française et inter', 'Oui il y en a une flopée !\n\nGroupes : Flare (mdr), Buggin, Spy, Spiruline, Bait, Bad Breeding, Misgendered, Shooting daggers, Tension, Klonns, Taqbir, Snake Eater, Crowkill, Jivebomb, NO MAN, BIB, cold brats, Cuntroach. j’ai tout mélangé mais y’a de quoi faire la !\n\nPhotographes : lapetitephotographe, Valerie Roger, manon.loubarde, Otizum, Vittori Design, skeed.raw, ... J’en oublie surement mais la c’est des photographes que j’ai croisé en événements HxC.'],
     ],
   },
 ]
 
-export const tutorials = [
-  {
-    slug: 'portable-strass',
-    title: 'Customise ton portable avec des strass',
-    emoji: '💎',
-    bg: 'linear-gradient(135deg, #00d9ff, #ff4fb8)',
-    level: 1,
-    duration: '30 min',
-    intro: 'Ton portable est trop banal ? En 30 minutes, transforme-le en accessoire de star qui brille de mille feux.',
-    materials: ['Des strass autocollants (beaucoup !)', 'Une pince à épiler', 'Un coton-tige', 'Un peu de patience'],
-    steps: [
-      'Nettoie bien la coque avec un coton-tige pour que les strass collent.',
-      'Dessine ton motif au crayon : cœur, étoile ou tes initiales.',
-      'Attrape les strass un par un avec la pince à épiler.',
-      'Commence par le contour, puis remplis l’intérieur.',
-      'Laisse sécher une nuit sans toucher. Oui, même pas pour envoyer un SMS.',
-    ],
-    tip: 'Mélange deux couleurs de strass pour un effet dégradé trop stylé !',
-  },
-  {
-    slug: 'bracelet-bresilien',
-    title: 'Le bracelet brésilien chevron',
-    emoji: '🧶',
-    bg: 'repeating-linear-gradient(45deg, #ff2e93 0 12px, #ffe100 12px 24px, #00d9ff 24px 36px)',
-    level: 2,
-    duration: '1 h',
-    intro: 'Le bracelet de l’amitié par excellence. Fais-en un pour ta meilleure copine (et un pour toi, évidemment).',
-    materials: ['4 fils de couleurs différentes (x2)', 'Du scotch', 'Une paire de ciseaux', 'Ta meilleure copine pour tenir le bout'],
-    steps: [
-      'Coupe 8 fils de 80 cm et fais un nœud en haut.',
-      'Scotche le nœud sur une table et sépare les fils en miroir.',
-      'Fais deux nœuds avec le fil de gauche vers le centre.',
-      'Fais la même chose avec le fil de droite.',
-      'Noue les deux fils du centre ensemble. Recommence !',
-      'Quand c’est assez long, fais un nœud et offre-le.',
-    ],
-    tip: 'Tant que le bracelet ne se casse pas tout seul, l’amitié est éternelle. C’est scientifique.',
-  },
-  {
-    slug: 'blog-de-star',
-    title: 'Crée ton blog de star',
-    emoji: '💻',
-    bg: 'linear-gradient(180deg, #111, #8b3dff)',
-    level: 3,
-    duration: '2 h',
-    intro: 'Tout le monde a un blog, mais le tien sera le plus pailleté du web. Suis le guide !',
-    materials: ['Un ordinateur (celui du salon, quand personne ne l’utilise)', 'Plein de photos de toi et tes potes', 'Une playlist de folie', 'Un pseudo trop stylé'],
-    steps: [
-      'Trouve ton pseudo : mélange ton prénom, une étoile et un chiffre. Ex. : xX-Lola-Star-91-Xx.',
-      'Choisis un fond pailleté. Plus ça brille, mieux c’est.',
-      'Ajoute une playlist qui démarre toute seule (tes visiteurs vont adorer).',
-      'Poste ton premier article : « Bienvenue sur mon blog !!! Lâchez vos coms ».',
-      'Ajoute un compteur de visiteurs et vérifie-le toutes les 5 minutes.',
-    ],
-    tip: 'Réponds à tous les coms pour avoir encore plus de visites. Kiss !',
-  },
-]
-
+// FLARE lyrics, transcribed from the zine "Lyrics" spread. One array per stanza.
 export const lyrics = [
   {
-    slug: 'bisous-sms',
-    title: 'Bisous SMS',
-    artist: 'Lola Star',
-    year: 2003,
-    emoji: '💌',
-    bg: 'linear-gradient(135deg, #ff4fb8, #ffe100)',
-    note: 'Le tube de la rentrée ! On l’a écouté 47 fois à la rédac pour recopier les paroles.',
-    parts: [
-      { label: 'Couplet 1', lines: ['Mon portable vibre au fond de mon sac', 'C’est toi qui m’écris, mon cœur fait tic-tac', 'Trois petits points, j’attends ta réponse', 'Mon forfait s’envole, mais moi je fonce'] },
-      { label: 'Refrain', lines: ['Bisous SMS, bisous bisous', 'Tape mon numéro, je suis fou de vous', 'Bisous SMS, envoie-moi un cœur', 'Même sans réseau, t’es mon âme sœur'] },
-      { label: 'Couplet 2', lines: ['Ma batterie faiblit mais pas mes sentiments', 'Je recharge mon cœur toutes les dix minutes', 'Ta sonnerie résonne comme une chanson', 'Code 33001, c’est notre son'] },
-      { label: 'Refrain', lines: ['Bisous SMS, bisous bisous', 'Tape mon numéro, je suis fou de vous', 'Bisous SMS, envoie-moi un cœur', 'Même sans réseau, t’es mon âme sœur'] },
+    slug: 'limerence',
+    title: 'Limerence',
+    artist: 'FLARE',
+    stanzas: [
+      ['Remember, the piercing flesh', 'This feeling, rushing', 'This is what you asked for,', 'A moment at my grasp'],
+      ['Mines only, that I can touch', 'Even after it all', 'You’ve lost a part of you', 'But I, wanted to save you'],
+      ['Because I, wanted you to save me', 'Beaten down and broken', 'I’ll never find rest', 'I stood against them all', 'But my life is not my own'],
+      ['I crawl, on this path', 'In vain', 'But now, it’s all I have'],
+      ['Because I, wanted you to save me', 'Beaten down and broken', 'I’ll never find rest', 'I stood against them all', 'But my life is not my own'],
+      ['Lies', 'Through the earth', 'I faced death', 'Of my soul'],
+      ['Lies', 'Through the earth', 'I faced death', 'Of my soul'],
+      ['I crawl, on this path', 'In vain', 'But it’s all I have'],
+      ['I’ll die for you', 'Day by day'],
     ],
   },
   {
-    slug: 'le-hall-cest-notre-scene',
-    title: 'Le hall c’est notre scène',
-    artist: 'Les Kids du Hall',
-    year: 2004,
-    emoji: '🎧',
-    bg: 'linear-gradient(180deg, #1d5fc4, #111)',
-    note: 'Le premier single du groupe le plus chaud du moment. Attention, ça rime fort.',
-    parts: [
-      { label: 'Intro', lines: ['Yo yo yo, Kids du Hall dans la place', 'Montez le son, on laisse une trace'] },
-      { label: 'Couplet 1', lines: ['On répète au pied de l’ascenseur', 'Le gardien dit stop, nous on vise le bonheur', 'Une beatbox, deux micros, trois potes', 'On écrit nos rimes au dos de nos notes'] },
-      { label: 'Refrain', lines: ['Le hall c’est notre scène, oh oh', 'Les voisins c’est notre public, oh oh', 'On n’a pas de studio mais on a la passion', 'Le hall c’est notre scène, c’est notre maison'] },
+    slug: 'mono-no-aware',
+    title: '物の哀れ',
+    artist: 'FLARE',
+    stanzas: [
+      ['洪水 が町を飲み込む', '森は燃え空 は 黒い', '息 をする度 に毒 を', 'これ が「未来」なのか?'],
+      ['今日、私たちに伝えらているのは', '人口を増やす事', '死ぬまで働くこと', '金を稼ぐこと'],
+      ['世界は今燃えている', 'もう時間は減ってる'],
+      ['誰 が 壊した?', '誰 が 打った?'],
+      ['今／今'],
+      ['金 のために', '良くのため に', '俺たちの明日 を', 'お前らが奪った!'],
+      ['誰 が 壊した?', '誰 が 打った?'],
+      ['命 は 売り物 じゃない'],
+      ['戦え、今'],
     ],
   },
   {
-    slug: 'reine-du-dancefloor',
-    title: 'Reine du dancefloor',
-    artist: 'DJ Paillette',
-    year: 2002,
-    emoji: '🪩',
-    bg: 'radial-gradient(circle at 50% 50%, #fff 0 8%, #c9a2ff 9% 30%, #8b3dff 31%)',
-    note: 'LE tube des boums. Interdiction de rester assis·e.',
-    parts: [
-      { label: 'Couplet', lines: ['Les lumières tournent, la boule à facettes', 'Je mets mes baskets et mes lunettes', 'Le DJ m’appelle, je monte sur la piste', 'Ce soir c’est moi la star, la seule sur la liste'] },
-      { label: 'Refrain', lines: ['Reine, reine, reine du dancefloor', 'Paillettes sur les joues et des étoiles en or', 'Reine, reine, danse jusqu’au matin', 'Lève les bras au ciel et tape dans tes mains'] },
-      { label: 'Pont', lines: ['À gauche, à droite, on tourne sur soi', 'Un, deux, trois, tout le monde avec moi !'] },
+    slug: 'deathrow',
+    title: 'Deathrow',
+    artist: 'FLARE',
+    stanzas: [
+      ['Can we talk bout', 'woman missing', 'In your pits here?', 'Can’t perceive them'],
+      ['Are they Holding your stuff?', 'Are they selling your merch ?', 'Are they waiting for you ?', '(To) stop acting like a kid'],
+      ['Burn your X watch', 'Put your shirt back', 'We Not your sidekicks', 'Let us mosh too'],
+      ['You’re taking too much space'],
+      ['We don’t have to', 'Hide ourselves from', 'Youuuuuu'],
+      ['Put some lotion on', 'Open books for once', 'Talk with people', 'Out of hardcore'],
+      ['Put some lotion on', 'Open books for once', 'Talk with people', 'Out of hardcore'],
     ],
   },
-]
+  {
+    slug: 'feed',
+    title: 'Feed',
+    artist: 'FLARE',
+    stanzas: [
+      ['Tell me why ?', 'Why you’d choose', 'This path of greed', 'That feeds, on, life', 'Tell me how ?', 'You can watch, these, horrors'],
+      ['Forced to live in the hell you created', 'I will not let my fate get dictated'],
+      ['Stomp your head on the soil you burned', 'Your money won’t buy you a way out'],
+      ['So pray for your sins', 'Blegh', 'You’re already dead', 'In this world'],
+      ['Forced to live in the hell you created'],
+      ['You doomed us all', 'With your lies'],
+      ['Killed, by, your bombs', 'Forced, to, die'],
+      ['You doomed us all', 'With your lies'],
+      ['Helpless, and drowned', 'In this noise laisser durer'],
+      ['Don’t you forget', 'You belong in hell', 'You’ll Fall with us', 'In this endless void'],
+    ],
+  },
+] as { slug: string; title: string; artist: string; stanzas: string[][] }[]

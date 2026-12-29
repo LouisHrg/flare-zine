@@ -1,6 +1,18 @@
 @import "tailwindcss";
 
-/* FLAREZINE issue 001: black grunge zine, yellow tape banners, purple sommaire, mono body */
+@font-face {
+  font-family: "Brunson";
+  src: url("/fonts/brunson/Brunson.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "La Estropeada";
+  src: url("/fonts/La%20Estropeada.ttf") format("truetype");
+  font-display: swap;
+}
+
+/* FLAREZINE issue #01: black grunge zine, yellow tape banners, purple sommaire, mono body */
 @theme {
   --color-ink: #0b0b0b;
   --color-paper: #050505;
@@ -11,12 +23,17 @@
   --color-pink: #ff3ea5;
   --color-red: #ff2e88;
   --color-blue: #2fb4e9;
+  /* Matos 2 Flare spread */
+  --color-grape: #93509d;
+  --color-moss: #7d9a3b;
+  /* Ads page */
+  --color-sky: #77abdd;
+  --color-rose: #e6bfda;
+  --color-lavender: #abaccf;
 
-  --font-headline: "Bowlby One", "Arial Black", sans-serif;
-  --font-display: "Archivo Black", "Arial Black", sans-serif;
-  --font-body: "Space Mono", ui-monospace, monospace;
-  --font-chrome: "Metal Mania", serif;
-  --font-cond: "Anton", "Impact", sans-serif;
+  --font-quote: "La Estropeada", "Brunson", serif;
+  --font-display: "Brunson", "Arial Black", sans-serif;
+  --font-body: Consolas, "Inconsolata", ui-monospace, monospace;
 
   /* Cut paper, not bubbly buttons */
   --radius-lg: 2px;
@@ -24,14 +41,6 @@
   --radius-2xl: 3px;
   --radius-3xl: 4px;
 
-  --animate-marquee: marquee 22s linear infinite;
-  --animate-wiggle: wiggle 0.8s ease-in-out infinite;
-  @keyframes marquee {
-    to { transform: translateX(-50%); }
-  }
-  @keyframes wiggle {
-    50% { transform: rotate(-8deg) scale(1.1); }
-  }
 }
 
 body {
@@ -57,27 +66,6 @@ body::after {
   background: var(--color-yellow);
   color: var(--color-ink);
   clip-path: polygon(1.5% 0, 100% 0, 98.5% 100%, 0 100%);
-}
-
-/* Chrome lettering for the logo */
-@utility chrome {
-  background: linear-gradient(180deg, #fff 0%, #b9b9b9 45%, #fff 55%, #8a8a8a 100%);
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 6px #fff6);
-}
-
-/* Pink leopard, from the MEET THE BAND spread */
-@utility leopard {
-  background:
-    radial-gradient(ellipse 7px 5px at 50% 50%, #b3106a 60%, transparent 62%) 0 0 / 36px 30px,
-    radial-gradient(ellipse 6px 8px at 50% 50%, #b3106a 60%, transparent 62%) 18px 15px / 36px 30px,
-    var(--color-pink);
-}
-
-/* "FREE!" starburst */
-@utility sticker {
-  clip-path: polygon(50% 0%, 61% 15%, 79% 9%, 79% 28%, 98% 35%, 86% 50%, 98% 65%, 79% 72%, 79% 91%, 61% 85%, 50% 100%, 39% 85%, 21% 91%, 21% 72%, 2% 65%, 14% 50%, 2% 35%, 21% 28%, 21% 9%, 39% 15%);
 }
 
 @media (prefers-reduced-motion: reduce) {

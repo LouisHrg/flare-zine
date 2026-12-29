@@ -11,15 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FondsEcranRouteImport } from './routes/fonds-ecran'
+import { Route as GroupeRouteImport } from './routes/groupe'
+import { Route as MatosRouteImport } from './routes/matos'
 import { Route as PresetsRouteImport } from './routes/presets'
 import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as SonneriesRouteImport } from './routes/sonneries'
 import { Route as InterviewsIndexRouteImport } from './routes/interviews.index'
 import { Route as InterviewsSlugRouteImport } from './routes/interviews.$slug'
 import { Route as LyricsIndexRouteImport } from './routes/lyrics.index'
-import { Route as LyricsSlugRouteImport } from './routes/lyrics.$slug'
-import { Route as TutosIndexRouteImport } from './routes/tutos.index'
-import { Route as TutosSlugRouteImport } from './routes/tutos.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -29,6 +28,16 @@ const IndexRoute = IndexRouteImport.update({
 const FondsEcranRoute = FondsEcranRouteImport.update({
   id: '/fonds-ecran',
   path: '/fonds-ecran',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GroupeRoute = GroupeRouteImport.update({
+  id: '/groupe',
+  path: '/groupe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MatosRoute = MatosRouteImport.update({
+  id: '/matos',
+  path: '/matos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PresetsRoute = PresetsRouteImport.update({
@@ -61,116 +70,94 @@ const LyricsIndexRoute = LyricsIndexRouteImport.update({
   path: '/lyrics/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LyricsSlugRoute = LyricsSlugRouteImport.update({
-  id: '/lyrics/$slug',
-  path: '/lyrics/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TutosIndexRoute = TutosIndexRouteImport.update({
-  id: '/tutos/',
-  path: '/tutos/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TutosSlugRoute = TutosSlugRouteImport.update({
-  id: '/tutos/$slug',
-  path: '/tutos/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/fonds-ecran': typeof FondsEcranRoute
+  '/groupe': typeof GroupeRoute
+  '/matos': typeof MatosRoute
   '/presets': typeof PresetsRoute
   '/quiz': typeof QuizRoute
   '/sonneries': typeof SonneriesRoute
   '/interviews/$slug': typeof InterviewsSlugRoute
-  '/lyrics/$slug': typeof LyricsSlugRoute
-  '/tutos/$slug': typeof TutosSlugRoute
   '/interviews/': typeof InterviewsIndexRoute
   '/lyrics/': typeof LyricsIndexRoute
-  '/tutos/': typeof TutosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/fonds-ecran': typeof FondsEcranRoute
+  '/groupe': typeof GroupeRoute
+  '/matos': typeof MatosRoute
   '/presets': typeof PresetsRoute
   '/quiz': typeof QuizRoute
   '/sonneries': typeof SonneriesRoute
   '/interviews/$slug': typeof InterviewsSlugRoute
-  '/lyrics/$slug': typeof LyricsSlugRoute
-  '/tutos/$slug': typeof TutosSlugRoute
   '/interviews': typeof InterviewsIndexRoute
   '/lyrics': typeof LyricsIndexRoute
-  '/tutos': typeof TutosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/fonds-ecran': typeof FondsEcranRoute
+  '/groupe': typeof GroupeRoute
+  '/matos': typeof MatosRoute
   '/presets': typeof PresetsRoute
   '/quiz': typeof QuizRoute
   '/sonneries': typeof SonneriesRoute
   '/interviews/$slug': typeof InterviewsSlugRoute
-  '/lyrics/$slug': typeof LyricsSlugRoute
-  '/tutos/$slug': typeof TutosSlugRoute
   '/interviews/': typeof InterviewsIndexRoute
   '/lyrics/': typeof LyricsIndexRoute
-  '/tutos/': typeof TutosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/fonds-ecran'
+    | '/groupe'
+    | '/matos'
     | '/presets'
     | '/quiz'
     | '/sonneries'
     | '/interviews/$slug'
-    | '/lyrics/$slug'
-    | '/tutos/$slug'
     | '/interviews/'
     | '/lyrics/'
-    | '/tutos/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/fonds-ecran'
+    | '/groupe'
+    | '/matos'
     | '/presets'
     | '/quiz'
     | '/sonneries'
     | '/interviews/$slug'
-    | '/lyrics/$slug'
-    | '/tutos/$slug'
     | '/interviews'
     | '/lyrics'
-    | '/tutos'
   id:
     | '__root__'
     | '/'
     | '/fonds-ecran'
+    | '/groupe'
+    | '/matos'
     | '/presets'
     | '/quiz'
     | '/sonneries'
     | '/interviews/$slug'
-    | '/lyrics/$slug'
-    | '/tutos/$slug'
     | '/interviews/'
     | '/lyrics/'
-    | '/tutos/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FondsEcranRoute: typeof FondsEcranRoute
+  GroupeRoute: typeof GroupeRoute
+  MatosRoute: typeof MatosRoute
   PresetsRoute: typeof PresetsRoute
   QuizRoute: typeof QuizRoute
   SonneriesRoute: typeof SonneriesRoute
   InterviewsSlugRoute: typeof InterviewsSlugRoute
-  LyricsSlugRoute: typeof LyricsSlugRoute
-  TutosSlugRoute: typeof TutosSlugRoute
   InterviewsIndexRoute: typeof InterviewsIndexRoute
   LyricsIndexRoute: typeof LyricsIndexRoute
-  TutosIndexRoute: typeof TutosIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -187,6 +174,20 @@ declare module '@tanstack/react-router' {
       path: '/fonds-ecran'
       fullPath: '/fonds-ecran'
       preLoaderRoute: typeof FondsEcranRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/groupe': {
+      id: '/groupe'
+      path: '/groupe'
+      fullPath: '/groupe'
+      preLoaderRoute: typeof GroupeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/matos': {
+      id: '/matos'
+      path: '/matos'
+      fullPath: '/matos'
+      preLoaderRoute: typeof MatosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/presets': {
@@ -231,42 +232,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LyricsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lyrics/$slug': {
-      id: '/lyrics/$slug'
-      path: '/lyrics/$slug'
-      fullPath: '/lyrics/$slug'
-      preLoaderRoute: typeof LyricsSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tutos/': {
-      id: '/tutos/'
-      path: '/tutos'
-      fullPath: '/tutos/'
-      preLoaderRoute: typeof TutosIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tutos/$slug': {
-      id: '/tutos/$slug'
-      path: '/tutos/$slug'
-      fullPath: '/tutos/$slug'
-      preLoaderRoute: typeof TutosSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FondsEcranRoute: FondsEcranRoute,
+  GroupeRoute: GroupeRoute,
+  MatosRoute: MatosRoute,
   PresetsRoute: PresetsRoute,
   QuizRoute: QuizRoute,
   SonneriesRoute: SonneriesRoute,
   InterviewsSlugRoute: InterviewsSlugRoute,
-  LyricsSlugRoute: LyricsSlugRoute,
-  TutosSlugRoute: TutosSlugRoute,
   InterviewsIndexRoute: InterviewsIndexRoute,
   LyricsIndexRoute: LyricsIndexRoute,
-  TutosIndexRoute: TutosIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
