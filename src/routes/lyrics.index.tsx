@@ -59,11 +59,11 @@ function Lyrics() {
 
       {/* Right page: black */}
       <div className="grid gap-x-8 gap-y-10 bg-[#0c0e0f] p-3 pb-12 sm:p-8 lg:grid-cols-[3fr_2fr]">
-        <section id="deathrow" aria-label="Deathrow" className="relative scroll-mt-6">
+        <section id="deathrow" aria-label={song('deathrow').title} className="relative scroll-mt-6">
           <Pic name="are-they-holding" alt="Are they holding?" className="w-3/5" />
           <div className="relative z-10 -mt-10 w-4/5 max-w-md">
             <Pic name="tape-pink" className="w-full" />
-            <h2 className="absolute top-[58%] left-[32%] text-2xl tracking-[0.2em] text-[#ec5c96] uppercase">Deathrow</h2>
+            <h2 className="absolute top-[52%] left-[32%] w-[62%] text-lg leading-tight tracking-[0.1em] text-[#ec5c96] uppercase sm:text-2xl lg:text-lg xl:text-2xl">{song('deathrow').title}</h2>
             <Pic name="stars-silver" className="absolute top-[35%] -left-2 w-1/3" />
           </div>
           <div style={paper('paper-deathrow')} className="-mt-6 ml-[14%] pt-14 pr-[30%] pb-16 pl-6 sm:mr-[6%]">
@@ -72,12 +72,12 @@ function Lyrics() {
           <Pic name="pola-table" alt="Louis, Jeanne et Swann attablés, doigts en cœur" className="relative -mt-8 w-full" />
         </section>
 
-        <section id="feed" aria-label="Feed" className="scroll-mt-6">
+        <section id="feed" aria-label={song('feed').title} className="scroll-mt-6">
           <div style={paper('paper-torn')} className="ml-auto w-3/4 px-8 py-4">
             <Pic name="lyrics-hand" className="mx-auto w-3/4" />
           </div>
           <Pic name="stars-yellow" className="mt-4 w-24" />
-          <h2 className="ml-10 text-2xl tracking-[0.25em] text-[#ec5c96] uppercase">Feed</h2>
+          <h2 className="mt-2 px-2 text-2xl leading-tight tracking-[0.15em] text-balance text-[#ec5c96] uppercase">{song('feed').title}</h2>
           <div className="mt-2 bg-[linear-gradient(#0c0e0f_55%,transparent),url(/zine/halftone.webp)] bg-cover bg-bottom p-2 pb-24">
             <Stanzas slug="feed" className="font-bold [text-shadow:0_1px_3px_#000]" />
           </div>

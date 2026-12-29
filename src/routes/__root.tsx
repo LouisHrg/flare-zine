@@ -1,4 +1,6 @@
-import { HeadContent, Link, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
+import { HeadContent, Link, Outlet, Scripts, createRootRoute, useLocation } from '@tanstack/react-router'
+import { useRef } from 'react'
+import { NAV, PAGES, pageIndex } from '../pages'
 import css from '../styles.css?url'
 import { Logo } from '../ui'
 
@@ -37,18 +39,6 @@ function Shell({ children }: { children: React.ReactNode }) {
   )
 }
 
-// Page numbers from the printed contents page
-const NAV = [
-  { to: '/fonds-ecran', label: 'Wallpapers', page: '01' },
-  { to: '/sonneries', label: 'Ringtones', page: '01' },
-  { to: '/groupe', label: 'Meet the band', page: '03' },
-  { to: '/lyrics', label: 'Lyrics', page: '09' },
-  { to: '/interviews', label: 'Interviews', page: '11' },
-  { to: '/matos', label: 'Matos', page: '17' },
-  { to: '/presets', label: 'Presets', page: '18' },
-  { to: '/quiz', label: 'Quiz', page: '19' },
-] as const
-
 const CREDITS = [
   { title: 'Flarezine editorial', links: [['Insta-flare.hc', 'https://instagram.com/flare.hc'], ['Website-flarehc.fr', 'https://flarehc.fr/'], ['flare.hc@proton.me', 'mailto:flare.hc@proton.me']] },
   { title: 'Cuntroach', links: [['Insta-cvnt.roach', 'https://instagram.com/cvnt.roach'], ['cuntroachprog@proton.me', 'mailto:cuntroachprog@proton.me']] },
@@ -58,28 +48,86 @@ const CREDITS = [
   { title: 'Louis', links: [['Insta-glt_louis_', 'https://instagram.com/glt_louis_'], ['Website-gltlouis.myportfolio.com', 'https://gltlouis.myportfolio.com']] },
 ]
 
+function Contents({ className, onNavigate }: { className: string; onNavigate?: () => void }) {
+  return (
+    <ul className={className}>
+      {NAV.map((n) => (
+        <li key={n.label}>
+          <Link {...n.link} onClick={onNavigate} className="flex items-baseline gap-2 font-display uppercase hover:text-yellow [&.active]:text-yellow">
+            <span className="font-body text-[0.7em]">{n.page}/</span>
+            {n.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+// Phones: slim sticky bar, the purple contents page opens full screen
+function MobileBar() {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const close = () => dialog.current?.close()
+  return (
+    <header className="[view-transition-name:bar] sticky top-0 z-40 flex h-14 items-center justify-between border-b-4 border-[#d9d9d9] bg-ink px-3 md:hidden">
+      <Link to="/" aria-label="FlareZine, retour à la couverture">
+        <img src="/zine/wordmark.webp" alt="FlareZine" width={1400} height={563} className="h-11 w-auto" />
+      </Link>
+      <button type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()} className="tape min-h-11 px-4 font-display text-xl uppercase italic">
+        Sommaire
+      </button>
+      <dialog ref={dialog} aria-label="Sommaire" className="m-0 h-dvh max-h-none w-full max-w-none bg-purple p-5 text-cream backdrop:bg-ink">
+        <div className="flex min-h-full flex-col gap-8">
+          <div className="flex items-start justify-between">
+            <p className="tape -rotate-3 px-5 py-1 font-display text-5xl uppercase italic">Sommaire</p>
+            <button type="button" onClick={close} aria-label="Fermer le sommaire" className="grid size-11 place-items-center text-4xl leading-none">
+              ×
+            </button>
+          </div>
+          <Contents className="grid gap-3 border-2 border-yellow p-5 text-4xl" onNavigate={close} />
+          <p className="mt-auto w-fit bg-yellow px-2 py-0.5 text-sm font-bold text-ink uppercase">Issue 001 January 27 2027</p>
+        </div>
+      </dialog>
+    </header>
+  )
+}
+
+function PageTurn() {
+  const i = useLocation({ select: (l) => pageIndex(l.pathname) })
+  const turn = [
+    { p: PAGES[i - 1], arrow: '◂', name: 'Page précédente', side: '-rotate-1' },
+    { p: PAGES[i + 1], arrow: '▸', name: 'Page suivante', side: 'col-start-2 rotate-1 justify-self-end text-right' },
+  ]
+  return (
+    <nav aria-label="Tourner la page" className="mt-12 grid grid-cols-2 gap-4">
+      {turn.map(
+        ({ p, arrow, name, side }) =>
+          p && (
+            <Link key={name} {...p.link} aria-label={`${name} : ${p.label}`} className={`tape w-fit px-5 py-2 leading-none hover:bg-pink ${side}`}>
+              <span className="text-sm font-bold">
+                {arrow} p{p.page}
+              </span>
+              <span className="mt-1 block font-display text-2xl uppercase italic sm:text-4xl">{p.label}</span>
+            </Link>
+          ),
+      )}
+    </nav>
+  )
+}
+
 function Layout() {
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[17rem_1fr]">
-      <aside className="flex flex-col gap-6 border-b-8 border-[#d9d9d9] bg-ink p-4 text-sm leading-snug md:sticky md:top-0 md:h-dvh md:overflow-y-auto md:border-r-8 md:border-b-0">
+      <MobileBar />
+      <aside className="sticky top-0 hidden h-dvh flex-col gap-6 overflow-y-auto border-r-8 border-[#d9d9d9] bg-ink p-4 text-sm leading-snug md:flex">
         <p className="w-fit bg-yellow px-2 py-0.5 font-bold text-ink uppercase">Issue 001 January 27 2027</p>
         <Link to="/" aria-label="FlareZine, retour à la couverture">
-          <img src="/logo.webp" alt="FlareZine" className="w-40 md:w-full" />
+          <img src="/logo.webp" alt="FlareZine" className="w-full" />
         </Link>
         <nav aria-label="Sommaire">
           <p className="font-bold uppercase">Sommaire</p>
-          <ul className="mt-2 grid grid-cols-2 gap-1 md:grid-cols-1">
-            {NAV.map((n) => (
-              <li key={n.to}>
-                <Link to={n.to} className="group flex items-baseline gap-2 font-display text-lg uppercase hover:text-yellow md:text-2xl [&.active]:text-yellow">
-                  <span className="font-body text-base font-normal">{n.page}/</span>
-                  {n.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <Contents className="mt-2 grid gap-1 text-2xl" />
         </nav>
-        <div className="mt-auto hidden md:block">
+        <div className="mt-auto">
           <p className="font-bold uppercase">Flarezine editorial</p>
           <p>Editor : FLARE</p>
           <p>Art editor : FLARE</p>
@@ -88,10 +136,11 @@ function Layout() {
         </div>
       </aside>
       <div className="min-w-0 overflow-x-clip">
-        <main className="px-3 pt-2 pb-8 sm:px-6">
+        <main className="[view-transition-name:page] px-3 pt-2 pb-8 sm:px-6">
           {/* One page width for the whole site */}
           <div className="mx-auto max-w-5xl">
             <Outlet />
+            <PageTurn />
           </div>
         </main>
         {/* Colophon, from the contents page */}

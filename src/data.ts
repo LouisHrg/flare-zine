@@ -212,7 +212,7 @@ export const lyrics = [
   },
   {
     slug: 'deathrow',
-    title: 'Deathrow',
+    title: 'I now feel suffocation',
     artist: 'FLARE',
     stanzas: [
       ['Can we talk bout', 'woman missing', 'In your pits here?', 'Can’t perceive them'],
@@ -226,7 +226,7 @@ export const lyrics = [
   },
   {
     slug: 'feed',
-    title: 'Feed',
+    title: 'Stomp your head on the soil you burned',
     artist: 'FLARE',
     stanzas: [
       ['Tell me why ?', 'Why you’d choose', 'This path of greed', 'That feeds, on, life', 'Tell me how ?', 'You can watch, these, horrors'],

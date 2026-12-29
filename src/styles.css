@@ -40,7 +40,6 @@
   --radius-xl: 2px;
   --radius-2xl: 3px;
   --radius-3xl: 4px;
-
 }
 
 body {
@@ -68,6 +67,61 @@ body::after {
   clip-path: polygon(1.5% 0, 100% 0, 98.5% 100%, 0 100%);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+/* Anchors land below the phone bar */
+@media (width < 48rem) {
+  html { scroll-padding-top: 3.5rem; }
+}
+
+/* Page turn: only the page moves, the contents sidebar stays put */
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-group(page) {
+  animation: none;
+  overflow: clip;
+}
+::view-transition-old(page),
+::view-transition-new(page) {
+  height: auto;
+  animation: 0.35s cubic-bezier(0.6, 0, 0.2, 1) both;
+  mix-blend-mode: normal;
+}
+html:active-view-transition-type(page-next) {
+  &::view-transition-old(page) { animation-name: page-out-left; }
+  &::view-transition-new(page) { animation-name: page-in-right; }
+}
+html:active-view-transition-type(page-back) {
+  &::view-transition-old(page) { animation-name: page-out-right; }
+  &::view-transition-new(page) { animation-name: page-in-left; }
+}
+@keyframes page-out-left { to { transform: translateX(-40%); opacity: 0; } }
+@keyframes page-in-right { from { transform: translateX(100%) rotate(1deg); } }
+@keyframes page-out-right { to { transform: translateX(40%); opacity: 0; } }
+@keyframes page-in-left { from { transform: translateX(-100%) rotate(-1deg); } }
+
+/* Objects around the cover drift at their own speed while scrolling (static where unsupported) */
+@utility drift {
+  @supports (animation-timeline: scroll()) {
+    animation: drift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+}
+@keyframes drift { to { translate: 0 var(--drift); } }
+
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

@@ -141,6 +141,9 @@ function Card({ title, color, at: [left, top, deg], indent = '', children }: { t
 const SIZES = '(min-width: 1344px) 1024px, (min-width: 768px) calc(100vw - 20rem), 100vw'
 const srcSet = (name: string) => `/zine/${name}.webp 1400w, /zine/${name}-2x.webp 2480w`
 
+// No official links in the zine: each track opens a YouTube search
+const listen = (track: string) => `https://www.youtube.com/results?search_query=${encodeURIComponent(track.replace(/\.+$/, ''))}`
+
 const list = 'list-disc pl-[1.3em] [overflow-wrap:anywhere]'
 const intro = 'p-3 text-lg leading-snug @3xl:absolute @3xl:p-0 @3xl:text-[2.3cqw]'
 
@@ -148,8 +151,15 @@ function Groupe() {
   return (
     <article className="mt-4 grid gap-8">
       <h1 className="sr-only">Meet the band</h1>
+      <nav aria-label="Meet the band" className="sticky top-14 z-30 flex justify-between gap-1 md:top-2 md:justify-center md:gap-4">
+        {BAND.map((m, i) => (
+          <a key={m.name} href={`#${m.art}`} className={`bg-white px-2 pt-1 font-display text-xl leading-tight uppercase shadow-[3px_3px_0_#000] transition-transform hover:scale-110 sm:px-4 sm:text-3xl ${i % 2 ? 'rotate-2' : '-rotate-2'} ${m.color}`}>
+            {m.name}
+          </a>
+        ))}
+      </nav>
       {BAND.map((m) => (
-        <section key={m.name} aria-label={m.name} className="@container overflow-hidden bg-ink">
+        <section key={m.name} id={m.art} aria-label={m.name} className="@container scroll-mt-12 overflow-hidden bg-ink">
           <div className="relative">
             <img src={`/zine/band-${m.art}.webp`} srcSet={srcSet(`band-${m.art}`)} sizes={SIZES} alt={`${m.name} de FLARE, collage de photos`} width={1400} height={1980} loading={m.art === 'romy' ? 'eager' : 'lazy'} className="h-auto w-full" />
             {m.art === 'romy' && (
@@ -176,7 +186,11 @@ function Groupe() {
               <Card title="Playlist" color={m.playlistColor} at={m.playlistAt}>
                 <ul className={list}>
                   {m.playlist.map((t) => (
-                    <li key={t}>{t}</li>
+                    <li key={t}>
+                      <a href={listen(t)} target="_blank" rel="noreferrer" className="hover:text-yellow hover:underline">
+                        {t}
+                      </a>
+                    </li>
                   ))}
                 </ul>
               </Card>
