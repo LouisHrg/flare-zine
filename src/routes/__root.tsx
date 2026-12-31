@@ -40,7 +40,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 }
 
 const CREDITS = [
-  { title: 'Flarezine editorial', links: [['Insta-flare.hc', 'https://instagram.com/flare.hc'], ['Website-flarehc.fr', 'https://flarehc.fr/'], ['flare.hc@proton.me', 'mailto:flare.hc@proton.me']] },
+  { title: 'Flare Magazine editorial', links: [['Insta-flare.hc', 'https://instagram.com/flare.hc'], ['Website-flarehc.fr', 'https://flarehc.fr/'], ['flare.hc@proton.me', 'mailto:flare.hc@proton.me']] },
   { title: 'Cuntroach', links: [['Insta-cvnt.roach', 'https://instagram.com/cvnt.roach'], ['cuntroachprog@proton.me', 'mailto:cuntroachprog@proton.me']] },
   { title: 'Mala Fama', links: [['Insta-malafamapunx', 'https://instagram.com/malafamapunx']] },
   { title: 'Harshivv', links: [['Insta-harshivvvv', 'https://instagram.com/harshivvvv'], ['TikTok-@harshivvvv', 'https://tiktok.com/@harshivvvv'], ['Website-harshivv.myportfolio.com', 'https://harshivv.myportfolio.com']] },
@@ -48,7 +48,8 @@ const CREDITS = [
   { title: 'Louis', links: [['Insta-glt_louis_', 'https://instagram.com/glt_louis_'], ['Website-gltlouis.myportfolio.com', 'https://gltlouis.myportfolio.com']] },
 ]
 
-const Roles = () => ['Editor', 'Art editor', 'Publish editor', 'Interviews'].map((r) => <p key={r}>{r} : FLARE</p>)
+const ROLES = [['Editor', 'FLARE, Léo BERRET'], ['Art editor', 'Léo BERRET'], ['Publish editor', 'FLARE'], ['Interviews', 'FLARE']]
+const Roles = () => ROLES.map(([role, name]) => <p key={role}>{role} : {name}</p>)
 
 function Contents({ className, onNavigate }: { className: string; onNavigate?: () => void }) {
   return (
