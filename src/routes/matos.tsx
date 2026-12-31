@@ -80,7 +80,7 @@ function Matos() {
               notre Swann favori : humbuckers spécifiquement taillés pour un son typé métal, locking tuners pour garantir une stabilité
               d’accordage, et une solidité parfaite pour prendre des coups et être maltraitée en concert, le tout pour un prix particulièrement
               raisonnable (y a pas de petites économies). De plus, la forme surfcaster est la cerise sur le gâteau : quitte à jouer comme une
-              merde, autant le faire en ayant un peu de charisme.
+              merde, autant le faire en ayant un peu de style.
             </p>
             <Gear
               src="/matos/harley-benton-gpa100.webp"
@@ -110,8 +110,7 @@ function Matos() {
               <b>Hils HN3</b>. Issue d’une marque sud coréenne, elle allie à la fois la brutalité d’un père alcoolique des années 30 et la
               modernité d’un papa poule déconstruit du XXIeme siècle. Le set de micros EMG permet d’enchaîner les riffs faisant baisser ton QI
               mais la petitesse de la guitare permet de faciliter la vie de Louis dans le métro de Paname et dans le coffre du van en tournée. Son
-              prix réduit est aussi un atout en plus. Comme quoi, c’est pas la taille qui pousse le singe dans les orties (ou un truc comme ça je
-              crois).
+              prix réduit est aussi un atout en plus.
             </p>
           </div>
         </div>
