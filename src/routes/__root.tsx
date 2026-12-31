@@ -2,7 +2,6 @@ import { HeadContent, Link, Outlet, Scripts, createRootRoute, useLocation } from
 import { useRef } from 'react'
 import { NAV, PAGES, pageIndex } from '../pages'
 import css from '../styles.css?url'
-import { Logo } from '../ui'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -13,6 +12,7 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: 'stylesheet', href: css },
+      { rel: 'icon', type: 'image/png', href: '/favicon.png' },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
       {
@@ -47,6 +47,8 @@ const CREDITS = [
   { title: 'Mathieu Lecomte', links: [['Insta-otizum', 'https://instagram.com/otizum'], ['Website-mathieulecomte.fr', 'https://mathieulecomte.fr']] },
   { title: 'Louis', links: [['Insta-glt_louis_', 'https://instagram.com/glt_louis_'], ['Website-gltlouis.myportfolio.com', 'https://gltlouis.myportfolio.com']] },
 ]
+
+const Roles = () => ['Editor', 'Art editor', 'Publish editor', 'Interviews'].map((r) => <p key={r}>{r} : FLARE</p>)
 
 function Contents({ className, onNavigate }: { className: string; onNavigate?: () => void }) {
   return (
@@ -129,10 +131,7 @@ function Layout() {
         </nav>
         <div className="mt-auto">
           <p className="font-bold uppercase">Flarezine editorial</p>
-          <p>Editor : FLARE</p>
-          <p>Art editor : FLARE</p>
-          <p>Publish editor : FLARE</p>
-          <p>Interviews : FLARE</p>
+          <Roles />
         </div>
       </aside>
       <div className="min-w-0 overflow-x-clip">
@@ -144,10 +143,16 @@ function Layout() {
           </div>
         </main>
         {/* Colophon, from the contents page */}
-        <section aria-label="Crédits" className="grid gap-6 bg-ink p-6 text-sm sm:grid-cols-2 lg:grid-cols-3">
+        <footer aria-label="Crédits" className="grid gap-6 border-t-8 border-[#d9d9d9] bg-ink p-6 text-sm sm:grid-cols-2 lg:grid-cols-3">
           {CREDITS.map((c) => (
             <div key={c.title}>
               <h2 className="font-display text-base uppercase">{c.title}</h2>
+              {/* Already in the sidebar on desktop */}
+              {c.title === 'Flarezine editorial' && (
+                <div className="mb-2 md:hidden">
+                  <Roles />
+                </div>
+              )}
               {c.links.map(([label, href]) => (
                 <a key={href} href={href} className="block w-fit break-all hover:text-yellow hover:underline">
                   {label}
@@ -161,12 +166,6 @@ function Layout() {
             sortie de notre premier EP - I Hope You’ll Find a Glimmer of Light in Everything I Couldn’t Give You. Peut-être on en fera d’autres ? En
             tout cas cimer de lire ça, on y a mis tout notre coeur ❤️‍🩹
           </p>
-        </section>
-        {/* 4e de couverture */}
-        <footer className="grid min-h-80 place-items-center border-t-8 border-[#d9d9d9] bg-[radial-gradient(ellipse_at_center,#2a2a2a,#121212_70%)] p-10">
-          <Link to="/" aria-label="Retour à la couverture" className="text-[#9a9a9a] transition-colors hover:text-cream">
-            <Logo className="w-48 drop-shadow-[0_0_24px_#0008] sm:w-64" />
-          </Link>
         </footer>
       </div>
     </div>

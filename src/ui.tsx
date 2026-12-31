@@ -63,16 +63,6 @@ export function WallpaperGrid({ items = wallpapers, cols = 'grid-cols-2 sm:grid-
 
 export const backLink = 'tape mb-4 inline-block px-3 py-1 font-display text-xs uppercase italic'
 
-// Back-cover mark: sparkle + slanted F
-export function Logo({ className = '' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 120 100" aria-hidden className={className} fill="currentColor">
-      <path d="M32 6C34 26 40 32 60 34C40 36 34 42 32 62C30 42 24 36 4 34C24 32 30 26 32 6Z" />
-      <path d="M62 38H112L109 50H76L74 58H102L99 70H71L66 92H48Z" />
-    </svg>
-  )
-}
-
 // "FLARE 666 Bass Guitar" from the Ads page
 export function BassAd() {
   return (
